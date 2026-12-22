@@ -147,36 +147,192 @@ const LOGIN_SHELL_HTML = `<!doctype html>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>PaceCoBuildPlot</title>
+  <title>PaceCoBuildPlot — Sign In</title>
   <style>
-    body { font-family: system-ui, sans-serif; display: grid; place-items: center; min-height: 100vh; margin: 0; background: #fff; color: #111; }
-    form { width: 100%; max-width: 340px; display: grid; gap: 12px; padding: 24px; border: 1px solid #e5e7eb; border-radius: 8px; }
-    input, button { padding: 10px 12px; font-size: 14px; }
-    button { cursor: pointer; }
-    #err { color: #b91c1c; min-height: 1.2em; font-size: 13px; }
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-subtle: #fbfaf7;
+      --ink: #17211d;
+      --muted: #5c6862;
+      --border: #dfe4de;
+      --accent: #1f5c4a;
+      --accent-hover: #174739;
+      --accent-soft: #eaf2ee;
+      --danger: #b42318;
+      --danger-soft: #fef3f2;
+      --shadow: 0 18px 44px -24px rgba(23, 33, 29, 0.28);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(900px 520px at 12% 8%, rgba(31, 92, 74, 0.08), transparent 60%),
+        radial-gradient(760px 480px at 88% 92%, rgba(166, 124, 82, 0.09), transparent 60%),
+        var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(31, 92, 74, 0.2);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+    }
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    form {
+      display: grid;
+      gap: 14px;
+    }
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+    label {
+      font-size: 12.5px;
+      font-weight: 550;
+      color: var(--ink);
+    }
+    input {
+      width: 100%;
+      padding: 10.5px 12px;
+      font-size: 14px;
+      color: var(--ink);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+    input:focus {
+      background: var(--surface);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(31, 92, 74, 0.14);
+    }
+    button[type="submit"] {
+      margin-top: 4px;
+      padding: 11px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.06s ease;
+    }
+    button[type="submit"]:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+    button[type="submit"]:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    button[type="submit"]:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+    #err {
+      min-height: 1.2em;
+      font-size: 13px;
+      color: var(--danger);
+      background: var(--danger-soft);
+      border: 1px solid rgba(180, 35, 24, 0.18);
+      border-radius: 8px;
+      padding: 8px 10px;
+      display: none;
+    }
+    #err.visible {
+      display: block;
+    }
   </style>
 </head>
 <body>
-  <form id="loginForm">
-    <h1 style="margin:0;font-size:18px;">PaceCoBuildPlot</h1>
-    <input name="username" autocomplete="username" placeholder="Username" required />
-    <input name="password" type="password" autocomplete="current-password" placeholder="Password" required />
-    <button type="submit">Sign In</button>
-    <div id="err"></div>
-  </form>
+  <main class="auth-card">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="3" y="3" width="18" height="18" rx="2" />
+          <path d="M9 3v18M3 9h6M15 9h6M15 15h6" />
+        </svg>
+      </div>
+      <div>
+        <h1 class="brand-title">PaceCoBuildPlot</h1>
+        <p class="brand-sub">Workspace sign in</p>
+      </div>
+    </div>
+    <form id="loginForm">
+      <div class="field">
+        <label for="username">Username</label>
+        <input id="username" name="username" autocomplete="username" placeholder="Enter username" required />
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter password" required />
+      </div>
+      <button type="submit">Sign In</button>
+      <div id="err" role="alert" aria-live="polite"></div>
+    </form>
+  </main>
   <script>
     document.getElementById("loginForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const fd = new FormData(e.currentTarget);
-      const res = await fetch("/api/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username: fd.get("username"), password: fd.get("password") }),
-      });
-      if (res.ok) {
-        location.replace("/modules");
-      } else {
-        document.getElementById("err").textContent = "Invalid credentials.";
+      const form = e.currentTarget;
+      const btn = form.querySelector('button[type="submit"]');
+      const errEl = document.getElementById("err");
+      errEl.textContent = "";
+      errEl.classList.remove("visible");
+      btn.disabled = true;
+      const fd = new FormData(form);
+      try {
+        const res = await fetch("/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ username: fd.get("username"), password: fd.get("password") }),
+        });
+        if (res.ok) {
+          location.replace("/modules");
+        } else {
+          errEl.textContent = "Invalid credentials.";
+          errEl.classList.add("visible");
+        }
+      } finally {
+        btn.disabled = false;
       }
     });
   </script>
@@ -353,42 +509,335 @@ export default {
 <html lang="en">
 <head>
   <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>PaceCoBuildPlot — Modules</title>
   <style>
-    body { font-family: system-ui, sans-serif; margin: 0; display: grid; grid-template-columns: 280px 1fr; height: 100vh; }
-    aside { border-right: 1px solid #e5e7eb; padding: 16px; overflow: auto; }
-    main { display: flex; flex-direction: column; }
-    iframe { flex: 1; border: 0; width: 100%; }
-    button.mod { display: block; width: 100%; text-align: left; padding: 8px; margin: 4px 0; cursor: pointer; }
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-subtle: #fbfaf7;
+      --ink: #17211d;
+      --muted: #5c6862;
+      --border: #dfe4de;
+      --accent: #1f5c4a;
+      --accent-hover: #174739;
+      --accent-soft: #eaf2ee;
+      --danger: #b42318;
+      --radius: 10px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+    aside {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 18px 16px;
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .aside-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+    }
+    .user-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .user-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--ink);
+      font-weight: 550;
+    }
+    .role-badge {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 650;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    #list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    button.mod {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      text-align: left;
+      padding: 9px 11px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    button.mod:hover {
+      background: var(--surface-subtle);
+      border-color: var(--border);
+    }
+    button.mod.active {
+      background: var(--accent-soft);
+      border-color: rgba(31, 92, 74, 0.25);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .empty-state {
+      font-size: 12.5px;
+      color: var(--muted);
+      padding: 10px;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      text-align: center;
+    }
+    .divider {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 2px 0;
+    }
+    #uploadForm {
+      display: grid;
+      gap: 8px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+    }
+    #uploadForm input[type="text"],
+    #uploadForm input[name="title"] {
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 13px;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      outline: none;
+    }
+    #uploadForm input[name="title"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(31, 92, 74, 0.12);
+    }
+    #uploadForm input[type="file"] {
+      width: 100%;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    #uploadForm button[type="submit"] {
+      width: 100%;
+      padding: 8.5px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffffff;
+      background: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background-color 0.14s ease;
+    }
+    #uploadForm button[type="submit"]:hover {
+      background: var(--accent-hover);
+    }
+    .aside-footer {
+      margin-top: auto;
+      padding-top: 8px;
+    }
+    #logoutBtn {
+      width: 100%;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 550;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    #logoutBtn:hover {
+      border-color: rgba(180, 35, 24, 0.35);
+      color: var(--danger);
+      background: #fef3f2;
+    }
+    main {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      background: var(--bg);
+    }
+    .viewer-bar {
+      height: 48px;
+      padding: 0 18px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .viewer-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .viewer-hint {
+      font-size: 12px;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .frame-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      padding: 14px;
+    }
+    iframe {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      width: 100%;
+      height: 100%;
+      background: var(--surface);
+      box-shadow: 0 6px 20px -14px rgba(23, 33, 29, 0.18);
+    }
+    @media (max-width: 820px) {
+      body {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+      }
+      aside {
+        max-height: 46vh;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+      }
+    }
   </style>
 </head>
 <body>
   <aside>
-    <h2 style="margin:0 0 8px;">Modules</h2>
-    <div style="font-size:12px;color:#555;margin-bottom:12px;">${authUser.username} (${authUser.role})</div>
-    <div id="list"></div>
+    <div class="aside-header">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <path d="M9 3v18M3 9h6" />
+          </svg>
+        </div>
+        <h2>PaceCoBuildPlot</h2>
+      </div>
+    </div>
+    <div class="user-meta">
+      <span class="user-name">${authUser.username}</span>
+      <span class="role-badge">${authUser.role}</span>
+    </div>
+    <div>
+      <div class="section-label">Modules</div>
+      <div id="list"></div>
+    </div>
     ${isAdmin ? `
-      <hr style="margin:16px 0;" />
+      <hr class="divider" />
       <form id="uploadForm">
-        <input name="title" placeholder="Module title" required style="width:100%;margin-bottom:6px;" />
-        <input type="file" name="file" accept=".html,text/html" required style="width:100%;margin-bottom:6px;" />
-        <button type="submit" style="width:100%;">Upload HTML</button>
+        <div class="section-label" style="margin-bottom:0;">Upload Module</div>
+        <input name="title" placeholder="Module title" required />
+        <input type="file" name="file" accept=".html,text/html" required />
+        <button type="submit">Upload HTML</button>
       </form>` : ""}
-    <button id="logoutBtn" style="margin-top:16px;width:100%;">Sign Out</button>
+    <div class="aside-footer">
+      <button id="logoutBtn">Sign Out</button>
+    </div>
   </aside>
   <main>
-    <iframe id="viewer" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+    <div class="viewer-bar">
+      <div class="viewer-title" id="activeTitle">Select a module to inspect</div>
+      <div class="viewer-hint">Sandboxed preview</div>
+    </div>
+    <div class="frame-wrap">
+      <iframe id="viewer" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+    </div>
   </main>
   <script>
+    let activeSlug = null;
     async function loadModules() {
       const res = await fetch("/api/modules", { cache: "no-store" });
       if (!res.ok) return location.replace("/");
       const { modules } = await res.json();
       const list = document.getElementById("list");
       list.innerHTML = "";
+      if (!modules || modules.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "No modules uploaded yet.";
+        list.appendChild(empty);
+        return;
+      }
       for (const m of modules) {
         const btn = document.createElement("button");
-        btn.className = "mod";
+        btn.className = "mod" + (m.slug === activeSlug ? " active" : "");
         btn.textContent = m.title;
         btn.onclick = async () => {
           const r = await fetch("/api/modules/" + encodeURIComponent(m.slug) + "/content", { cache: "no-store" });
@@ -398,6 +847,11 @@ export default {
           const url = URL.createObjectURL(blob);
           const iframe = document.getElementById("viewer");
           iframe.src = url;
+          activeSlug = m.slug;
+          document.getElementById("activeTitle").textContent = m.title;
+          for (const el of list.querySelectorAll("button.mod")) {
+            el.classList.toggle("active", el === btn);
+          }
           setTimeout(() => URL.revokeObjectURL(url), 5000);
         };
         list.appendChild(btn);
