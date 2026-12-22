@@ -219,11 +219,12 @@ export default {
           is_active: number;
           token_version: number;
         }>();
-
+      console.log("user" + user);
+      console.log("hash " + user.password_hash + " verify " + verifyPassword(password, user.password_hash))
       if (!user || user.is_active !== 1 || !(await verifyPassword(password, user.password_hash))) {
         return json({ error: "Invalid credentials" }, 401);
       }
-
+  
       const rawToken = bytesToBase64(crypto.getRandomValues(new Uint8Array(32)));
       const tokenHash = await sha256Hex(`${rawToken}:${env.SESSION_PEPPER ?? ""}`);
       const expiresAt = Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS;
