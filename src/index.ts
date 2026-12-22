@@ -219,8 +219,12 @@ export default {
           is_active: number;
           token_version: number;
         }>();
+      if (!user || user.is_active !== 1) {
+        console.warn("login failed: missing or inactive user", { username });
+        return json({ error: "Invalid credentials" }, 401);
+      }
       console.log("user" + user);
-      console.log("hash " + user.password_hash + " verify " + verifyPassword(password, user.password_hash))
+      console.log("hash " + user.password_hash + " verify " + await verifyPassword(password, user.password_hash))
       if (!user || user.is_active !== 1 || !(await verifyPassword(password, user.password_hash))) {
         return json({ error: "Invalid credentials" }, 401);
       }
