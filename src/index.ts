@@ -535,6 +535,10 @@ export default {
       background: var(--bg);
       color: var(--ink);
       -webkit-font-smoothing: antialiased;
+      transition: grid-template-columns 0.18s ease;
+    }
+    body.sidebar-collapsed {
+      grid-template-columns: 0px 1fr;
     }
     aside {
       background: var(--surface);
@@ -544,6 +548,12 @@ export default {
       display: flex;
       flex-direction: column;
       gap: 14px;
+      min-width: 0;
+    }
+    body.sidebar-collapsed aside {
+      padding: 0;
+      border-right: 0;
+      overflow: hidden;
     }
     .aside-header {
       display: flex;
@@ -575,43 +585,48 @@ export default {
       font-weight: 650;
       letter-spacing: -0.01em;
     }
-    .user-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12.5px;
-      color: var(--muted);
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-    }
-    .user-name {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      color: var(--ink);
-      font-weight: 550;
-    }
-    .role-badge {
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 2px 7px;
-      border-radius: 999px;
-      flex-shrink: 0;
-    }
     .section-label {
       font-size: 11px;
       font-weight: 650;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--muted);
-      margin-bottom: 6px;
+    }
+    .modules-section {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface-subtle);
+      overflow: hidden;
+    }
+    .modules-toggle {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      color: var(--ink);
+      text-align: left;
+    }
+    .modules-toggle:hover {
+      background: rgba(23, 33, 29, 0.03);
+    }
+    .modules-caret {
+      font-size: 12px;
+      color: var(--muted);
+      transition: transform 0.16s ease;
+    }
+    .modules-section.collapsed .modules-caret {
+      transform: rotate(-90deg);
+    }
+    .modules-body {
+      padding: 0 8px 8px;
+    }
+    .modules-section.collapsed .modules-body {
+      display: none;
     }
     #list {
       display: flex;
@@ -628,19 +643,19 @@ export default {
       font-size: 13.5px;
       font-weight: 500;
       color: var(--ink);
-      background: transparent;
-      border: 1px solid transparent;
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 8px;
       cursor: pointer;
       transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
     }
     button.mod:hover {
       background: var(--surface-subtle);
-      border-color: var(--border);
+      border-color: rgba(31, 92, 74, 0.3);
     }
     button.mod.active {
       background: var(--accent-soft);
-      border-color: rgba(31, 92, 74, 0.25);
+      border-color: rgba(31, 92, 74, 0.35);
       color: var(--accent);
       font-weight: 600;
     }
@@ -651,6 +666,7 @@ export default {
       border: 1px dashed var(--border);
       border-radius: 8px;
       text-align: center;
+      background: var(--surface);
     }
     .divider {
       border: 0;
@@ -665,7 +681,6 @@ export default {
       border-radius: var(--radius);
       padding: 12px;
     }
-    #uploadForm input[type="text"],
     #uploadForm input[name="title"] {
       width: 100%;
       padding: 8px 10px;
@@ -728,8 +743,8 @@ export default {
       background: var(--bg);
     }
     .viewer-bar {
-      height: 48px;
-      padding: 0 18px;
+      min-height: 48px;
+      padding: 6px 18px;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       display: flex;
@@ -737,6 +752,27 @@ export default {
       justify-content: space-between;
       gap: 12px;
       flex-shrink: 0;
+    }
+    .viewer-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .sidebar-toggle {
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .sidebar-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
     }
     .viewer-title {
       font-size: 13.5px;
@@ -746,10 +782,41 @@ export default {
       text-overflow: ellipsis;
       white-space: nowrap;
     }
+    .viewer-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+    .user-name {
+      color: var(--ink);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .role-badge {
+      font-size: 10.5px;
+      font-weight: 650;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
     .viewer-hint {
       font-size: 12px;
       color: var(--muted);
-      flex-shrink: 0;
+      white-space: nowrap;
     }
     .frame-wrap {
       position: relative;
@@ -766,7 +833,8 @@ export default {
       box-shadow: 0 6px 20px -14px rgba(23, 33, 29, 0.18);
     }
     @media (max-width: 820px) {
-      body {
+      body,
+      body.sidebar-collapsed {
         grid-template-columns: 1fr;
         grid-template-rows: auto 1fr;
       }
@@ -774,6 +842,14 @@ export default {
         max-height: 46vh;
         border-right: 0;
         border-bottom: 1px solid var(--border);
+      }
+      body.sidebar-collapsed aside {
+        max-height: 0;
+        padding: 0;
+        border-bottom: 0;
+      }
+      .viewer-hint {
+        display: none;
       }
     }
   </style>
@@ -791,18 +867,19 @@ export default {
         <h2>PaceCoBuildPlot</h2>
       </div>
     </div>
-    <div class="user-meta">
-      <span class="user-name">${authUser.username}</span>
-      <span class="role-badge">${authUser.role}</span>
-    </div>
-    <div>
-      <div class="section-label">Modules</div>
-      <div id="list"></div>
+    <div class="modules-section" id="modulesSection">
+      <button type="button" class="modules-toggle" id="modulesToggle" aria-expanded="true" aria-controls="modulesBody">
+        <span class="section-label">Modules</span>
+        <span class="modules-caret" aria-hidden="true">▾</span>
+      </button>
+      <div class="modules-body" id="modulesBody">
+        <div id="list"></div>
+      </div>
     </div>
     ${isAdmin ? `
       <hr class="divider" />
       <form id="uploadForm">
-        <div class="section-label" style="margin-bottom:0;">Upload Module</div>
+        <div class="section-label">Upload Module</div>
         <input name="title" placeholder="Module title" required />
         <input type="file" name="file" accept=".html,text/html" required />
         <button type="submit">Upload HTML</button>
@@ -813,8 +890,17 @@ export default {
   </aside>
   <main>
     <div class="viewer-bar">
-      <div class="viewer-title" id="activeTitle">Select a module to inspect</div>
-      <div class="viewer-hint">Sandboxed preview</div>
+      <div class="viewer-left">
+        <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-expanded="true" title="Toggle sidebar">☰</button>
+        <div class="viewer-title" id="activeTitle">Select a module to inspect</div>
+      </div>
+      <div class="viewer-right">
+        <div class="viewer-hint">Sandboxed preview</div>
+        <div class="user-chip">
+          <span class="user-name">${authUser.username}</span>
+          <span class="role-badge">${authUser.role}</span>
+        </div>
+      </div>
     </div>
     <div class="frame-wrap">
       <iframe id="viewer" sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
@@ -822,6 +908,20 @@ export default {
   </main>
   <script>
     let activeSlug = null;
+
+    const modulesSection = document.getElementById("modulesSection");
+    const modulesToggle = document.getElementById("modulesToggle");
+    modulesToggle.addEventListener("click", () => {
+      const collapsed = modulesSection.classList.toggle("collapsed");
+      modulesToggle.setAttribute("aria-expanded", String(!collapsed));
+    });
+
+    const sidebarToggle = document.getElementById("sidebarToggle");
+    sidebarToggle.addEventListener("click", () => {
+      const collapsed = document.body.classList.toggle("sidebar-collapsed");
+      sidebarToggle.setAttribute("aria-expanded", String(!collapsed));
+    });
+
     async function loadModules() {
       const res = await fetch("/api/modules", { cache: "no-store" });
       if (!res.ok) return location.replace("/");
